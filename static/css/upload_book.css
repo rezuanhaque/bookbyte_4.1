@@ -1,0 +1,183 @@
+/* --- Global Form Styles --- */
+:root {
+    --page-bg: #f4f7fc;
+    --card-bg: #ffffff;
+    --primary-accent: #4a90e2;
+    --primary-gradient: linear-gradient(135deg, #4a90e2, #50e3c2);
+    --border-color: #dee2e6;
+    --text-color: #495057;
+    --label-color: #343a40;
+    --error-color: #dc3545;
+}
+
+body {
+    background-color: var(--page-bg);
+    font-family: 'Poppins', sans-serif;
+}
+
+.form-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+/* --- Card Header Styling --- */
+.card-header {
+    background: var(--primary-gradient);
+    color: white;
+    padding: 2.5rem;
+    border-bottom: none;
+    text-align: center;
+}
+
+.card-header .bi {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.card-header h2 {
+    font-weight: 600;
+}
+
+.card-header p {
+    color: rgba(255, 255, 255, 0.85);
+    margin-bottom: 0;
+}
+
+/* --- Sectioning within the Form --- */
+.form-section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--label-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+}
+
+.section-title .bi {
+    color: var(--primary-accent);
+    margin-right: 0.75rem;
+    font-size: 1.25rem;
+}
+
+/* --- Form Field Styling --- */
+.form-field {
+    margin-bottom: 0.5rem;
+}
+
+.form-label {
+    font-weight: 500;
+    color: var(--label-color);
+    font-size: 0.9rem;
+}
+
+.form-control,
+.form-select {
+    border-radius: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #ced4da;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-accent);
+    box-shadow: 0 0 0 0.25rem rgba(74, 144, 226, 0.25);
+}
+
+textarea.form-control {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* --- Image Preview Uploader --- */
+#image-preview-box {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border: 2px dashed #ced4da;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background-color: #f8f9fa;
+    transition: all 0.2s ease-in-out;
+    overflow: hidden;
+}
+
+#image-preview-box:hover {
+    border-color: var(--primary-accent);
+    background-color: #eef5ff;
+}
+
+#image-preview-box.has-image {
+    border-style: solid;
+    border-color: var(--primary-accent);
+}
+
+.image-placeholder {
+    text-align: center;
+    color: #6c757d;
+}
+
+.image-placeholder .bi {
+    font-size: 3rem;
+    color: #adb5bd;
+}
+
+#image-preview-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* --- Error Styling --- */
+.field-with-errors .form-control,
+.field-with-errors .form-select {
+    border-color: var(--error-color);
+}
+
+.field-with-errors .form-control:focus,
+.field-with-errors .form-select:focus {
+    box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+}
+
+.invalid-feedback {
+    display: block;
+    /* Make Django's errors visible */
+    list-style-type: none;
+    padding: 0;
+    margin-top: 0.25rem;
+    font-size: 0.8rem;
+    color: var(--error-color);
+}
+
+/* --- Card Footer & Submit Button --- */
+.card-footer {
+    background-color: #f8f9fa;
+    padding: 1.5rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.btn-submit {
+    background: var(--primary-gradient);
+    color: white;
+    border: none;
+    padding: 0.8rem 3rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+}
+
+.btn-submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 14px rgba(80, 227, 194, 0.2), 0 3px 6px rgba(0, 0, 0, 0.08);
+}
